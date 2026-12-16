@@ -290,13 +290,145 @@
       <p>© Copyright – All Rights Reserved · Agri Vision AI</p>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
     <script>
+      const CLASS_NAMES = [
+        "Apple___Apple_scab",
+        "Apple___Black_rot",
+        "Apple___Cedar_apple_rust",
+        "Apple___healthy",
+        "Blueberry___healthy",
+        "Cherry_(including_sour)___Powdery_mildew",
+        "Cherry_(including_sour)___healthy",
+        "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "Corn_(maize)___Common_rust_",
+        "Corn_(maize)___Northern_Leaf_Blight",
+        "Corn_(maize)___healthy",
+        "Grape___Black_rot",
+        "Grape___Esca_(Black_Measles)",
+        "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+        "Grape___healthy",
+        "Orange___Haunglongbing_(Citrus_greening)",
+        "Peach___Bacterial_spot",
+        "Peach___healthy",
+        "Pepper,_bell___Bacterial_spot",
+        "Pepper,_bell___healthy",
+        "Potato___Early_blight",
+        "Potato___Late_blight",
+        "Potato___healthy",
+        "Raspberry___healthy",
+        "Soybean___healthy",
+        "Squash___Powdery_mildew",
+        "Strawberry___Leaf_scorch",
+        "Strawberry___healthy",
+        "Tomato___Bacterial_spot",
+        "Tomato___Early_blight",
+        "Tomato___Late_blight",
+        "Tomato___Leaf_Mold",
+        "Tomato___Septoria_leaf_spot",
+        "Tomato___Spider_mites Two-spotted_spider_mite",
+        "Tomato___Target_Spot",
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "Tomato___Tomato_mosaic_virus",
+        "Tomato___healthy",
+      ];
+
+      const DISEASE_INFO = {
+        "Apple___Apple_scab": "Fungal disease caused by Venturia inaequalis, leading to dark, scabby lesions on leaves and fruit.",
+        "Apple___Black_rot": "Fungal infection by Botryosphaeria obtusa causing black, rotten spots on apples, leaves, and bark.",
+        "Apple___Cedar_apple_rust": "Fungal disease caused by Gymnosporangium juniperi-virginianae producing yellow-orange spots on leaves and fruit.",
+        "Apple___healthy": "No diseases detected; the apple plant appears healthy.",
+        "Blueberry___healthy": "No diseases detected; the blueberry plant appears healthy.",
+        "Cherry_(including_sour)___Powdery_mildew": "Fungal disease causing white powdery growth on cherry leaves, shoots, and fruit.",
+        "Cherry_(including_sour)___healthy": "No diseases detected; the cherry plant appears healthy.",
+        "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": "Fungal disease causing rectangular gray lesions on maize leaves, reducing yield.",
+        "Corn_(maize)___Common_rust_": "Fungal disease producing reddish-brown pustules on both leaf surfaces.",
+        "Corn_(maize)___Northern_Leaf_Blight": "Fungal disease causing cigar-shaped gray-green lesions on corn leaves.",
+        "Corn_(maize)___healthy": "No diseases detected; the corn plant appears healthy.",
+        "Grape___Black_rot": "Fungal disease causing black spots on grape leaves and shriveled, mummified berries.",
+        "Grape___Esca_(Black_Measles)": "Complex fungal disease causing dark wood streaks and spotted leaves and berries.",
+        "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": "Fungal disease causing irregular necrotic spots on grapevine leaves.",
+        "Grape___healthy": "No diseases detected; the grapevine appears healthy.",
+        "Orange___Haunglongbing_(Citrus_greening)": "Bacterial disease causing yellowing shoots, asymmetrical fruit, and tree decline.",
+        "Peach___Bacterial_spot": "Bacterial disease causing small water-soaked spots on peach leaves and fruit.",
+        "Peach___healthy": "No diseases detected; the peach tree appears healthy.",
+        "Pepper,_bell___Bacterial_spot": "Bacterial disease causing dark water-soaked lesions on bell pepper leaves and fruit.",
+        "Pepper,_bell___healthy": "No diseases detected; the bell pepper plant appears healthy.",
+        "Potato___Early_blight": "Fungal disease (Alternaria solani) causing concentric ring lesions on potato leaves.",
+        "Potato___Late_blight": "Oomycete disease (Phytophthora infestans) causing rapid water-soaked lesions on leaves and tubers.",
+        "Potato___healthy": "No diseases detected; the potato plant appears healthy.",
+        "Raspberry___healthy": "No diseases detected; the raspberry plant appears healthy.",
+        "Soybean___healthy": "No diseases detected; the soybean plant appears healthy.",
+        "Squash___Powdery_mildew": "Fungal disease causing white powdery growth on squash leaves and stems.",
+        "Strawberry___Leaf_scorch": "Fungal disease causing irregular dark purple spots on strawberry leaves.",
+        "Strawberry___healthy": "No diseases detected; the strawberry plant appears healthy.",
+        "Tomato___Bacterial_spot": "Bacterial disease causing small water-soaked spots on tomato leaves and fruit.",
+        "Tomato___Early_blight": "Fungal disease causing concentric ring lesions on tomato leaves and stems.",
+        "Tomato___Late_blight": "Oomycete disease causing large water-soaked lesions and rapid plant decline.",
+        "Tomato___Leaf_Mold": "Fungal disease causing yellow upper-leaf spots and olive-gray mold underneath.",
+        "Tomato___Septoria_leaf_spot": "Fungal disease causing small circular spots with gray centers on tomato leaves.",
+        "Tomato___Spider_mites Two-spotted_spider_mite": "Pest infestation causing stippling, bronzing, and webbing on tomato leaves.",
+        "Tomato___Target_Spot": "Fungal disease causing dark concentric lesions on tomato leaves and fruit.",
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": "Viral disease transmitted by whiteflies causing leaf yellowing and upward curling.",
+        "Tomato___Tomato_mosaic_virus": "Viral disease causing mottling, yellowing, and distortion of tomato leaves.",
+        "Tomato___healthy": "No diseases detected; the tomato plant appears healthy.",
+      };
+
       const leafInput = document.getElementById("leafInput");
       const previewWrap = document.getElementById("previewWrap");
       const previewImg = document.getElementById("previewImg");
       const predictBtn = document.getElementById("predictBtn");
       const resultBox = document.getElementById("resultBox");
       let selectedFile = null;
+      let onnxSession = null;
+
+      async function predictInBrowser(file) {
+        if (!onnxSession) {
+          predictBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading AI Model (~30MB)...';
+          onnxSession = await ort.InferenceSession.create("./disease_model.onnx", {
+            executionProviders: ["wasm"],
+          });
+        }
+        predictBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Running CNN Inference...';
+
+        const bitmap = await createImageBitmap(file);
+        const canvas = document.createElement("canvas");
+        canvas.width = 128;
+        canvas.height = 128;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(bitmap, 0, 0, 128, 128);
+        const { data: rgba } = ctx.getImageData(0, 0, 128, 128);
+
+        const floatData = new Float32Array(128 * 128 * 3);
+        for (let i = 0, j = 0; i < rgba.length; i += 4, j += 3) {
+          floatData[j] = rgba[i];
+          floatData[j + 1] = rgba[i + 1];
+          floatData[j + 2] = rgba[i + 2];
+        }
+
+        const tensor = new ort.Tensor("float32", floatData, [1, 128, 128, 3]);
+        const outputs = await onnxSession.run({ input: tensor });
+        const probs = outputs.output.data;
+
+        let maxIdx = 0;
+        let maxVal = -Infinity;
+        for (let i = 0; i < probs.length; i++) {
+          if (probs[i] > maxVal) {
+            maxVal = probs[i];
+            maxIdx = i;
+          }
+        }
+
+        const rawLabel = CLASS_NAMES[maxIdx];
+        const [plantRaw, conditionRaw] = rawLabel.split("___");
+        return {
+          plant: plantRaw.replaceAll("_", " ").replaceAll(",", ""),
+          condition: conditionRaw.replaceAll("_", " "),
+          is_healthy: conditionRaw.toLowerCase().includes("healthy"),
+          confidence: Math.round(maxVal * 1000) / 10,
+          description: DISEASE_INFO[rawLabel] || "No additional details available.",
+        };
+      }
 
       leafInput.addEventListener("change", (e) => {
         const file = e.target.files[0];
@@ -316,20 +448,23 @@
         formData.append("file", selectedFile);
 
         try {
-          const res = await fetch("/api/predict-disease", {
-            method: "POST",
-            body: formData,
-          });
-          const rawText = await res.text();
-          let data;
+          let data = null;
           try {
-            data = JSON.parse(rawText);
+            const res = await fetch("/api/predict-disease", {
+              method: "POST",
+              body: formData,
+            });
+            const rawText = await res.text();
+            if (res.ok) {
+              data = JSON.parse(rawText);
+            }
           } catch {
-            throw new Error(
-              "The Python ML backend (/api/predict-disease) is not running on this static host. Run app.py locally on http://localhost:8000 or deploy app.py to a Python host (Render / Railway / Hugging Face Spaces)."
-            );
+            // Fall back to in-browser ONNX inference
           }
-          if (!res.ok) throw new Error(data.detail || "Prediction failed");
+
+          if (!data) {
+            data = await predictInBrowser(selectedFile);
+          }
 
           const badgeClass = data.is_healthy ? "status-healthy" : "status-alert";
           const badgeText = data.is_healthy ? "Healthy Leaf" : "Disease Detected";
@@ -340,7 +475,7 @@
             <div class="desc-box">${data.description}</div>
           `;
         } catch (err) {
-          resultBox.innerHTML = `<div class="desc-box" style="border-color:#fecaca;background:#fef2f2;color:#991b1b;"><strong>Backend Required:</strong> ${err.message}</div>`;
+          resultBox.innerHTML = `<div class="desc-box" style="border-color:#fecaca;background:#fef2f2;color:#991b1b;"><strong>Error:</strong> ${err.message}</div>`;
         } finally {
           predictBtn.disabled = false;
           predictBtn.innerHTML = '<i class="fas fa-microscope"></i> Identify Disease';
