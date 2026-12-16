@@ -320,7 +320,15 @@
             method: "POST",
             body: formData,
           });
-          const data = await res.json();
+          const rawText = await res.text();
+          let data;
+          try {
+            data = JSON.parse(rawText);
+          } catch {
+            throw new Error(
+              "The Python ML backend (/api/predict-disease) is not running on this static host. Run app.py locally on http://localhost:8000 or deploy app.py to a Python host (Render / Railway / Hugging Face Spaces)."
+            );
+          }
           if (!res.ok) throw new Error(data.detail || "Prediction failed");
 
           const badgeClass = data.is_healthy ? "status-healthy" : "status-alert";
@@ -332,7 +340,7 @@
             <div class="desc-box">${data.description}</div>
           `;
         } catch (err) {
-          resultBox.innerHTML = `<p style="color:#dc2626;font-weight:600;">${err.message}</p>`;
+          resultBox.innerHTML = `<div class="desc-box" style="border-color:#fecaca;background:#fef2f2;color:#991b1b;"><strong>Backend Required:</strong> ${err.message}</div>`;
         } finally {
           predictBtn.disabled = false;
           predictBtn.innerHTML = '<i class="fas fa-microscope"></i> Identify Disease';

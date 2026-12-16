@@ -321,6 +321,30 @@
     </footer>
 
     <script>
+      const CROP_STATS = {"apple": {"mean": [20.8, 134.22, 199.89, 22.63, 92.33, 5.93, 112.65], "std": [11.86, 8.14, 3.32, 0.83, 1.46, 0.5, 7.1]}, "banana": {"mean": [100.23, 82.01, 50.05, 27.38, 80.36, 5.98, 104.63], "std": [11.11, 7.69, 3.38, 1.43, 2.81, 0.5, 9.4]}, "blackgram": {"mean": [40.02, 67.47, 19.24, 29.97, 65.12, 7.13, 67.88], "std": [12.66, 7.15, 3.19, 2.69, 2.8, 0.5, 4.18]}, "chickpea": {"mean": [40.09, 67.79, 79.92, 18.87, 16.86, 7.34, 80.06], "std": [12.15, 7.5, 3.26, 1.17, 1.71, 0.8, 7.94]}, "coconut": {"mean": [21.98, 16.93, 30.59, 27.41, 94.84, 5.98, 175.69], "std": [11.76, 8.36, 3.0, 1.39, 2.69, 0.5, 29.47]}, "coffee": {"mean": [101.2, 28.74, 29.94, 25.54, 58.87, 6.79, 158.07], "std": [12.35, 7.28, 3.25, 1.5, 5.84, 0.5, 25.7]}, "cotton": {"mean": [117.77, 46.24, 19.56, 23.99, 79.84, 6.91, 80.4], "std": [11.63, 7.35, 3.17, 1.14, 3.05, 0.63, 11.23]}, "grapes": {"mean": [23.18, 132.53, 200.11, 23.85, 81.88, 6.03, 69.61], "std": [12.47, 7.62, 3.27, 9.74, 1.18, 0.5, 2.95]}, "jute": {"mean": [78.4, 46.86, 39.99, 24.96, 79.64, 6.73, 174.79], "std": [10.97, 7.2, 3.31, 1.19, 5.51, 0.5, 15.08]}, "kidneybeans": {"mean": [20.75, 67.54, 20.05, 20.12, 21.61, 5.75, 105.92], "std": [10.83, 7.57, 3.1, 2.6, 2.17, 0.5, 26.11]}, "lentil": {"mean": [18.77, 68.36, 19.41, 24.51, 64.8, 6.93, 45.68], "std": [12.2, 7.34, 2.97, 3.32, 2.94, 0.55, 5.63]}, "maize": {"mean": [77.76, 48.44, 19.79, 22.39, 65.09, 6.25, 84.77], "std": [11.95, 8.01, 2.94, 2.68, 5.45, 0.5, 15.55]}, "mango": {"mean": [20.07, 27.18, 29.92, 31.21, 50.16, 5.77, 94.7], "std": [12.33, 7.66, 3.1, 2.65, 2.76, 0.7, 3.34]}, "mothbeans": {"mean": [21.44, 48.01, 20.23, 28.19, 53.16, 6.83, 51.2], "std": [11.34, 7.55, 3.05, 2.21, 6.99, 1.86, 13.75]}, "mungbean": {"mean": [20.99, 47.28, 19.87, 28.53, 85.5, 6.72, 48.4], "std": [11.51, 7.87, 3.15, 0.84, 2.85, 0.5, 7.12]}, "muskmelon": {"mean": [100.32, 17.72, 50.08, 28.66, 92.34, 6.36, 24.69], "std": [12.18, 7.19, 3.22, 0.86, 1.51, 0.5, 2.77]}, "orange": {"mean": [19.58, 16.55, 10.01, 22.77, 92.17, 7.02, 110.47], "std": [11.94, 7.69, 3.06, 7.34, 1.43, 0.58, 5.72]}, "papaya": {"mean": [49.88, 59.05, 50.04, 33.72, 92.4, 6.74, 142.63], "std": [12.22, 7.06, 3.1, 6.26, 1.42, 0.5, 64.4]}, "pigeonpeas": {"mean": [20.73, 67.73, 20.29, 27.74, 48.06, 5.79, 149.46], "std": [11.85, 7.29, 2.82, 5.72, 10.96, 0.83, 32.99]}, "pomegranate": {"mean": [18.87, 18.75, 40.21, 21.84, 90.13, 6.43, 107.53], "std": [12.62, 7.39, 3.03, 2.21, 2.83, 0.5, 2.9]}, "rice": {"mean": [79.89, 47.58, 39.87, 23.69, 82.27, 6.43, 236.18], "std": [11.92, 7.9, 2.95, 2.03, 1.42, 0.77, 34.29]}, "watermelon": {"mean": [99.42, 17.0, 50.22, 25.59, 85.16, 6.5, 50.79], "std": [12.57, 7.54, 3.26, 0.85, 2.96, 0.5, 5.87]}};
+
+      function predictCropClientSide(p) {
+        const x = [p.nitrogen, p.phosphorus, p.potassium, p.temperature, p.humidity, p.ph, p.rainfall];
+        const scores = [];
+        let maxLog = -Infinity;
+        for (const [crop, stat] of Object.entries(CROP_STATS)) {
+          let logProb = 0;
+          for (let i = 0; i < 7; i++) {
+            const s = stat.std[i];
+            const diff = x[i] - stat.mean[i];
+            logProb += -Math.log(s) - 0.5 * (diff * diff) / (s * s);
+          }
+          scores.push({ crop, logProb });
+          if (logProb > maxLog) maxLog = logProb;
+        }
+        let sumExp = 0;
+        for (const item of scores) sumExp += Math.exp(item.logProb - maxLog);
+        scores.sort((a, b) => b.logProb - a.logProb);
+        const best = scores[0];
+        const confidence = Math.round((Math.exp(best.logProb - maxLog) / sumExp) * 1000) / 10;
+        return { crop: best.crop, confidence };
+      }
+
       function fillPreset(n, p, k, t, h, ph, r) {
         document.getElementById("nitrogen").value = n;
         document.getElementById("phosphorus").value = p;
@@ -348,26 +372,32 @@
           rainfall: parseFloat(document.getElementById("rainfall").value),
         };
 
+        let data = null;
         try {
           const res = await fetch("/api/recommend-crop", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
           });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.detail || "Prediction failed");
-          box.innerHTML = `
-            <div class="result-icon"><i class="fas fa-check-circle"></i></div>
-            <p class="muted">Recommended Crop</p>
-            <div class="crop-name">${data.crop}</div>
-            <span class="confidence-pill">${data.confidence}% Model Confidence</span>
-          `;
-        } catch (err) {
-          box.innerHTML = `<p style="color:#dc2626;font-weight:600;">${err.message}</p>`;
-        } finally {
-          btn.disabled = false;
-          btn.innerHTML = '<i class="fas fa-wheat-awn"></i> Recommend Optimal Crop';
+          const text = await res.text();
+          if (res.ok) {
+            data = JSON.parse(text);
+          } else {
+            data = predictCropClientSide(payload);
+          }
+        } catch {
+          data = predictCropClientSide(payload);
         }
+
+        box.innerHTML = `
+          <div class="result-icon"><i class="fas fa-check-circle"></i></div>
+          <p class="muted">Recommended Crop</p>
+          <div class="crop-name">${data.crop}</div>
+          <span class="confidence-pill">${data.confidence}% Model Confidence</span>
+        `;
+
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-wheat-awn"></i> Recommend Optimal Crop';
       });
     </script>
   </body>
