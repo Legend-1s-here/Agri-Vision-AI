@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agri Vision AI — Plant Disease Identification</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <style>
+      :root {
+        --emerald-950: #0b2418;
+        --emerald-900: #133826;
+        --emerald-700: #1b5e3f;
+        --emerald-600: #227850;
+        --emerald-500: #2d9a67;
+        --emerald-100: #e7f6ee;
+        --emerald-50: #f3fbf6;
+        --slate-900: #0f172a;
+        --slate-700: #334155;
+        --slate-500: #64748b;
+        --slate-200: #e2e8f0;
+        --bg-page: #f8fbf9;
+        --white: #ffffff;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg-page);
+        color: var(--slate-900);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .sub-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 6%;
+        background: rgba(255, 255, 255, 0.94);
+        border-bottom: 1px solid var(--slate-200);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--slate-900);
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .brand strong {
+        color: var(--emerald-600);
+      }
+      .brand-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--emerald-700), var(--emerald-500));
+        color: var(--white);
+        display: grid;
+        place-items: center;
+      }
+      .nav-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .nav-pill {
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--slate-700);
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--slate-200);
+        background: var(--white);
+      }
+      .nav-pill.primary {
+        background: var(--emerald-700);
+        color: var(--white);
+        border-color: var(--emerald-700);
+      }
+      .hero {
+        background: linear-gradient(135deg, var(--emerald-950), var(--emerald-700));
+        color: var(--white);
+        padding: 46px 6%;
+        text-align: center;
+      }
+      .hero h1 {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: clamp(28px, 4vw, 40px);
+        margin-bottom: 10px;
+      }
+      .hero p {
+        color: rgba(255, 255, 255, 0.85);
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      .main-wrap {
+        flex: 1;
+        max-width: 980px;
+        width: 100%;
+        margin: 36px auto 60px;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: start;
+      }
+      .card {
+        background: var(--white);
+        border: 1px solid var(--slate-200);
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      }
+      .card h2 {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 20px;
+        margin-bottom: 16px;
+      }
+      .upload-zone {
+        border: 2px dashed #cbd5e1;
+        border-radius: 16px;
+        padding: 32px 20px;
+        text-align: center;
+        cursor: pointer;
+        background: #f8fafc;
+        transition: 0.2s;
+      }
+      .upload-zone:hover {
+        border-color: var(--emerald-500);
+        background: var(--emerald-50);
+      }
+      .upload-zone i {
+        font-size: 36px;
+        color: var(--emerald-600);
+        margin-bottom: 10px;
+      }
+      .upload-zone p {
+        font-size: 14px;
+        color: var(--slate-500);
+      }
+      #previewWrap {
+        margin-top: 16px;
+        display: none;
+        text-align: center;
+      }
+      #previewImg {
+        max-width: 100%;
+        max-height: 250px;
+        border-radius: 12px;
+        object-fit: cover;
+        border: 1px solid var(--slate-200);
+      }
+      .submit-btn {
+        width: 100%;
+        margin-top: 18px;
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--emerald-700), var(--emerald-500));
+        color: var(--white);
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .result-box {
+        padding: 12px 4px;
+      }
+      .status-badge {
+        display: inline-block;
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .status-healthy {
+        background: var(--emerald-100);
+        color: var(--emerald-700);
+      }
+      .status-alert {
+        background: #fee2e2;
+        color: #b91c1c;
+      }
+      .disease-title {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+      .plant-sub {
+        font-size: 14px;
+        color: var(--slate-500);
+        margin-bottom: 14px;
+      }
+      .desc-box {
+        background: var(--bg-page);
+        border: 1px solid var(--slate-200);
+        border-radius: 12px;
+        padding: 16px;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: var(--slate-700);
+      }
+      .footer {
+        background: var(--emerald-950);
+        color: rgba(255, 255, 255, 0.75);
+        text-align: center;
+        padding: 20px;
+        font-size: 14px;
+      }
+      @media (max-width: 780px) {
+        .main-wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="sub-nav">
+      <a href="../index.html" class="brand">
+        <span class="brand-icon"><i class="fas fa-seedling"></i></span>
+        <span>Agri <strong>Vision AI</strong></span>
+      </a>
+      <div class="nav-actions">
+        <a href="../crop-recommendation/index.html" class="nav-pill">Crop Predictor</a>
+        <a href="../guide/index.html" class="nav-pill">Crop Guide</a>
+        <a href="../index.html" class="nav-pill primary">
+          <i class="fas fa-arrow-left"></i> Home
+        </a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1>Plant Disease Identification</h1>
+      <p>
+        Upload a plant leaf image to detect diseases across 38 crop &amp;
+        disease classes using your local deep learning CNN model.
+      </p>
+    </header>
+
+    <main class="main-wrap">
+      <section class="card">
+        <h2>Upload Leaf Image</h2>
+        <label class="upload-zone" for="leafInput">
+          <i class="fas fa-cloud-arrow-up"></i>
+          <p><strong>Click to choose a leaf image</strong> (JPG, PNG)</p>
+          <input type="file" id="leafInput" accept="image/*" hidden />
+        </label>
+
+        <div id="previewWrap">
+          <img id="previewImg" alt="Selected leaf preview" />
+        </div>
+
+        <button class="submit-btn" id="predictBtn" disabled>
+          <i class="fas fa-microscope"></i> Identify Disease
+        </button>
+      </section>
+
+      <section class="card">
+        <h2>Diagnosis Result</h2>
+        <div class="result-box" id="resultBox">
+          <p style="color:#64748b;font-size:14.5px;">
+            Select a leaf photo on the left and click <strong>Identify Disease</strong>
+            to run local CNN inference.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© Copyright – All Rights Reserved · Agri Vision AI</p>
+    </footer>
+
+    <script>
+      const leafInput = document.getElementById("leafInput");
+      const previewWrap = document.getElementById("previewWrap");
+      const previewImg = document.getElementById("previewImg");
+      const predictBtn = document.getElementById("predictBtn");
+      const resultBox = document.getElementById("resultBox");
+      let selectedFile = null;
+
+      leafInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        selectedFile = file;
+        previewImg.src = URL.createObjectURL(file);
+        previewWrap.style.display = "block";
+        predictBtn.disabled = false;
+      });
+
+      predictBtn.addEventListener("click", async () => {
+        if (!selectedFile) return;
+        predictBtn.disabled = true;
+        predictBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing Leaf...';
+
+        const formData = new FormData();
+        formData.append("file", selectedFile);
+
+        try {
+          const res = await fetch("/api/predict-disease", {
+            method: "POST",
+            body: formData,
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "Prediction failed");
+
+          const badgeClass = data.is_healthy ? "status-healthy" : "status-alert";
+          const badgeText = data.is_healthy ? "Healthy Leaf" : "Disease Detected";
+          resultBox.innerHTML = `
+            <span class="status-badge ${badgeClass}">${badgeText} · ${data.confidence}% Confidence</span>
+            <div class="disease-title">${data.condition}</div>
+            <div class="plant-sub">Crop: <strong>${data.plant}</strong></div>
+            <div class="desc-box">${data.description}</div>
+          `;
+        } catch (err) {
+          resultBox.innerHTML = `<p style="color:#dc2626;font-weight:600;">${err.message}</p>`;
+        } finally {
+          predictBtn.disabled = false;
+          predictBtn.innerHTML = '<i class="fas fa-microscope"></i> Identify Disease';
+        }
+      });
+    </script>
+  </body>
+</html>

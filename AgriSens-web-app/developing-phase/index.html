@@ -1,60 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Under Development Tab</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agri Vision AI — Fertilizer Recommendation (Coming Soon)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
     <style>
-        body {
-            font-family: 'Roboto', sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            background-color: #1e272e;
-            color: #ecf0f1;
-        }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-        .development-tab {
-            background-color: #3498db;
-            color: #ffffff;
-            padding: 20px;
-            border-radius: 10px;
-            text-align: center;
-            max-width: 250px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            animation: popUp 1s ease-in-out infinite alternate;
-        }
+      body {
+        font-family: "Inter", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: radial-gradient(circle at top right, #e7f6ee, #f8fbf9 55%);
+        color: #0f172a;
+      }
 
-        .development-tab .oops {
-            color: #e74c3c;
-            font-size: 24px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
+      .card {
+        max-width: 500px;
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 24px;
+        padding: 44px 36px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(19, 56, 38, 0.1);
+      }
 
-        .development-tab p {
-            margin: 0;
-            font-size: 16px;
-            line-height: 1.5;
-        }
+      .icon-badge {
+        width: 72px;
+        height: 72px;
+        margin: 0 auto 20px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #1b5e3f, #2d9a67);
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        font-size: 30px;
+        box-shadow: 0 10px 24px rgba(34, 120, 80, 0.28);
+      }
 
-        @keyframes popUp {
-            from {
-                transform: scale(1);
-            }
-            to {
-                transform: scale(1.05);
-            }
-        }
+      .pill {
+        display: inline-block;
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: #fef3c7;
+        color: #b45309;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 12px;
+      }
+
+      p {
+        font-size: 15.5px;
+        line-height: 1.6;
+        color: #64748b;
+        margin-bottom: 28px;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s ease;
+      }
+
+      .btn-primary {
+        background: #1b5e3f;
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: #133826;
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        background: #f1f5f9;
+        color: #334155;
+      }
+
+      .btn-secondary:hover {
+        background: #e2e8f0;
+      }
     </style>
-</head>
-<body>
-    <div class="development-tab">
-        <p class="oops">Oops!</p>
-        <p>This tab is currently in the secret laboratory of development. Stay tuned for the grand reveal!</p>
+  </head>
+  <body>
+    <div class="card">
+      <div class="icon-badge"><i class="fas fa-flask"></i></div>
+      <span class="pill">In Development</span>
+      <h1>Fertilizer Recommendation</h1>
+      <p>
+        We're actively building our smart NPK fertilizer advisor to calculate
+        exact nutrient dosages for your soil profile. Check back soon!
+      </p>
+      <div class="actions">
+        <a href="../index.html" class="btn btn-primary">
+          <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+        <a href="../guide/index.html" class="btn btn-secondary">
+          <i class="fas fa-book-open"></i> Open Crop Guide
+        </a>
+      </div>
     </div>
-</body>
+  </body>
 </html>

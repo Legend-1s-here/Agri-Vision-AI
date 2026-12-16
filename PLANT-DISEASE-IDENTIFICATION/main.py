@@ -29,7 +29,7 @@ if app_mode == "HOME":
     # Title
     st.markdown(
         """
-        <h1 style='text-align: center; color: #4CAF50;'>AgriSens: Smart Disease Detection</h1>
+        <h1 style='text-align: center; color: #4CAF50;'>Agri Vision AI: Smart Disease Detection</h1>
         <p style='text-align: center; font-size: 18px;'>
         Empowering Farmers with AI-Powered Plant Disease Recognition.<br>
         Upload plant images to detect diseases accurately and access actionable insights.
@@ -65,7 +65,7 @@ if app_mode == "HOME":
     st.markdown(
     """
     <div style="text-align: center; margin-top: 50px; font-size: 14px; color: #666;">
-        Developed by <b><a href="https://agrisens.netlify.app/" target="_blank" style="color: #666; text-decoration: none;">Team AgriSens</a></b> | Powered by Streamlit
+        Agri Vision AI | Smart Plant Disease Identification
     </div>
     """,
     unsafe_allow_html=True,

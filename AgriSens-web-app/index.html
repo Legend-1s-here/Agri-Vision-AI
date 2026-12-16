@@ -4,421 +4,373 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AgriSens</title>
-    <link rel="stylesheet" href="css/style.css" />
+    <title>Agri Vision AI — Smart Farming Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
+    <link rel="stylesheet" href="css/style.css" />
   </head>
 
   <body>
-    <!-- navbar sections starts  -->
-    <header class="header">
-      <div class="logo">
-        <h1>AgriSens</h1>
-      </div>
+    <!-- Navbar -->
+    <header class="header" id="header">
+      <a href="#home" class="logo">
+        <span class="logo-icon"><i class="fas fa-seedling"></i></span>
+        <span class="logo-text">Agri <span>Vision AI</span></span>
+      </a>
 
-      <nav class="navbar">
-        <a href="#home">Home</a>
-        <a href="#features">Features</a>
-        <a href="#about">About</a>
-        <a href="#footer">Contact</a>
-        <a href="explore/index.html" class="btn">EXPLORE NOW</a>
+      <nav class="navbar" id="navbar">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#footer" class="nav-link">Contact</a>
+        <a href="explore/index.html" class="btn-nav">
+          <span>Explore Now</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
       </nav>
 
-      <div class="fas fa-bars" id="menu-btn"></div>
+      <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
     </header>
-    <!-- navbar sections ends  -->
 
-    <!-- home section stars  -->
-
+    <!-- Hero Section -->
     <section class="home" id="home">
-      <div class="content">
-        <h1>YOUR SMART FARMING ASSISTANT</h1>
-        <p>Smart Crops, Smart Choices with AgriSens!</p>
+      <div class="hero-bg-glow"></div>
+      <div class="home-container">
+        <div class="content reveal">
+          <div class="hero-badge">
+            <i class="fas fa-leaf"></i>
+            <span>AI-Powered Smart Agriculture</span>
+          </div>
+          <h1>Your Smart <span>Farming</span> Assistant</h1>
+          <p>
+            Smart crops, smart choices with Agri Vision AI. Leverage machine learning
+            for precision crop recommendations, instant plant disease
+            detection, and real-time weather insights.
+          </p>
 
-        <a href="guide/index.html" class="home-btn" target="_blank "
-          >Smart Farming guide</a
-        >
-      </div>
+          <div class="hero-actions">
+            <a href="guide/index.html" class="home-btn primary-btn">
+              <i class="fas fa-book-open"></i>
+              <span>Smart Farming Guide</span>
+            </a>
+            <a href="explore/index.html" class="home-btn secondary-btn">
+              <i class="fas fa-compass"></i>
+              <span>Explore Crop Data</span>
+            </a>
+          </div>
 
-      <div class="image">
-        <img class="image" src="images/amit-front2.jpg" alt="heading-image" />
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>22+</strong>
+              <span>Crops Analyzed</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong>38+</strong>
+              <span>Disease Classes</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong>Live</strong>
+              <span>Weather Insights</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="image-frame">
+            <img src="images/amit-front2.jpg" alt="Smart Farming with Agri Vision AI" />
+            <div class="floating-card card-top">
+              <div class="fc-icon green">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <div>
+                <span class="fc-label">Soil Match</span>
+                <strong class="fc-value">98% Optimal</strong>
+              </div>
+            </div>
+            <div class="floating-card card-bottom">
+              <div class="fc-icon amber">
+                <i class="fas fa-sun"></i>
+              </div>
+              <div>
+                <span class="fc-label">Forecast</span>
+                <strong class="fc-value">Real-Time Sync</strong>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- home section ends -->
-
-    <!-- features sectin starts  -->
-
+    <!-- Features Section -->
     <section class="features" id="features">
-      <div class="heading">
-        <h1>Features</h1>
+      <div class="heading reveal">
+        <span class="section-tag">Core Capabilities</span>
+        <h2>Everything You Need for Smarter Farming</h2>
         <p>
-          AgriSens provides farmers with essential tools for smarter farming. It
-          offers personalized crop recommendations based on soil and climate,
-          helps identify plant diseases through image analysis, and provides
-          real-time weather forecasts. The app also includes features for crop
-          planning and guidance, ensuring optimal farming decisions for better
-          yields and healthier crops.
+          Agri Vision AI provides farmers with essential tools for smarter farming—from
+          personalized crop recommendations and image-based disease detection to
+          real-time weather forecasts and step-by-step crop guidance.
         </p>
       </div>
 
-      <div class="button-container0">
-        <a href="https://crop-recomm.streamlit.app/" class="buttonn active"
-          >Crop Recommendations</a
-        >
+      <!-- Quick Action Tools -->
+      <div class="tools-grid reveal">
         <a
-          href="https://agrisens-crop-disease-pred.streamlit.app/"
-          class="buttonn"
-          >Identify Plant Diseases</a
+          href="crop-recommendation/index.html"
+          class="tool-card active"
         >
-        <a href="weather-forecast/index.html" class="buttonn"
-          >Today's Weather Forecast</a
+          <div class="tool-icon"><i class="fas fa-wheat-awn"></i></div>
+          <div class="tool-info">
+            <h3>Crop Recommendations</h3>
+            <span>ML soil &amp; climate analysis</span>
+          </div>
+          <i class="fas fa-chevron-right tool-arrow"></i>
+        </a>
+
+        <a
+          href="disease-detection/index.html"
+          class="tool-card"
         >
-        <a href="developing-phase/index.html" class="buttonn"
-          >Fertilizer recommendation</a
-        >
-        <a href="guide/index.html" class="buttonn">Smart Farming Guidance</a>
+          <div class="tool-icon"><i class="fas fa-microscope"></i></div>
+          <div class="tool-info">
+            <h3>Identify Plant Diseases</h3>
+            <span>CNN leaf image diagnosis</span>
+          </div>
+          <i class="fas fa-chevron-right tool-arrow"></i>
+        </a>
+
+        <a href="weather-forecast/index.html" class="tool-card">
+          <div class="tool-icon"><i class="fas fa-cloud-sun-rain"></i></div>
+          <div class="tool-info">
+            <h3>Today's Weather Forecast</h3>
+            <span>Live temperature &amp; humidity</span>
+          </div>
+          <i class="fas fa-chevron-right tool-arrow"></i>
+        </a>
+
+        <a href="developing-phase/index.html" class="tool-card">
+          <div class="tool-icon"><i class="fas fa-flask"></i></div>
+          <div class="tool-info">
+            <h3>Fertilizer Recommendation</h3>
+            <span>Nutrient balance advisor</span>
+          </div>
+          <i class="fas fa-chevron-right tool-arrow"></i>
+        </a>
+
+        <a href="guide/index.html" class="tool-card">
+          <div class="tool-icon"><i class="fas fa-seedling"></i></div>
+          <div class="tool-info">
+            <h3>Smart Farming Guidance</h3>
+            <span>22+ step-by-step crop guides</span>
+          </div>
+          <i class="fas fa-chevron-right tool-arrow"></i>
+        </a>
       </div>
 
-      <div class="row">
-        <!-- 0 Tab  -->
-        <div class="image">
-          <img
-            src="images/weather.jpg"
-            alt="crop-planning"
-            class="rounded-corner-image"
-          />
+      <!-- Feature Showcase Rows -->
+      <div class="features-list">
+        <!-- Feature 1 -->
+        <div class="feature-row reveal">
+          <div class="feature-image">
+            <img src="images/weather.jpg" alt="Weather Forecast" />
+          </div>
+          <div class="feature-content">
+            <span class="feature-pill">01 · Weather Intelligence</span>
+            <h3>Real-Time Weather Forecast</h3>
+            <p>
+              Plan your farming with precision! Check real-time weather insights
+              on temperature, humidity, and wind speed. Integrated with our
+              crop-prediction workflow for optimal seasonal decisions.
+            </p>
+            <a href="weather-forecast/index.html" class="all-btn">
+              <span>Check Weather</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
         </div>
 
-        <div class="content">
-          <h1>weather Forecast</h1>
-          <p>
-            Plan Your Farming With Precision! Check Real-Time Weather Insights
-            On Temperature, Humidity, And More. Integrated With Our
-            Crop-Prediction Model For Optimal Decisions. Explore Historical
-            Data, Get Alerts, And Access Educational Resources.
-          </p>
-          <a href="#" class="all-btn">more info</a>
+        <!-- Feature 2 -->
+        <div class="feature-row reverse reveal">
+          <div class="feature-image">
+            <img src="images/crop-planning.jpg" alt="Smart Crop Planning" />
+          </div>
+          <div class="feature-content">
+            <span class="feature-pill">02 · Precision Planning</span>
+            <h3>Smart Crop Planning</h3>
+            <p>
+              Harness the power of data analysis to predict crop suitability,
+              providing insights into optimal cultivation conditions. Agri Vision AI
+              evaluates nitrogen, phosphorus, potassium, pH, and rainfall.
+            </p>
+            <a
+              href="crop-recommendation/index.html"
+              class="all-btn"
+            >
+              <span>Launch Predictor</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
         </div>
 
-        <!-- 0 Tab  -->
-
-        <!-- 1 Tab  -->
-
-        <div class="content">
-          <h1>Smart Crop Planning</h1>
-          <p>
-            Harness the power of data analysis to predict crop suitability,
-            providing insights into optimal cultivation conditions. AgriSens
-            optimizes farming decisions based on comprehensive factors like soil
-            quality, weather, and more.
-          </p>
-          <a href="#" class="all-btn">more info</a>
+        <!-- Feature 3 -->
+        <div class="feature-row reveal">
+          <div class="feature-image">
+            <img
+              src="images/desease-dect.jpeg"
+              alt="Plant Disease Identification"
+            />
+          </div>
+          <div class="feature-content">
+            <span class="feature-pill">03 · Vision AI</span>
+            <h3>Plant Disease Identification</h3>
+            <p>
+              Detect plant diseases early by uploading a leaf image. Our deep
+              learning model analyzes visual symptoms for prompt and precise
+              identification, protecting yield and crop health.
+            </p>
+            <a
+              href="disease-detection/index.html"
+              class="all-btn"
+            >
+              <span>Detect Disease</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
         </div>
 
-        <div class="image">
-          <img
-            src="images/crop-planning.jpg"
-            alt="crop-planning"
-            class="rounded-corner-image"
-          />
+        <!-- Feature 4 -->
+        <div class="feature-row reverse reveal">
+          <div class="feature-image">
+            <img src="images/guide.png" alt="Smart Farming Guidance" />
+          </div>
+          <div class="feature-content">
+            <span class="feature-pill">04 · Actionable Guides</span>
+            <h3>Smart Farming, Simple Guidance</h3>
+            <p>
+              Smart Crop Guide offers a simple, step-by-step plan for growing
+              crops. Access planting tips, soil nutrient benchmarks, pest
+              control advice, and harvest timing in one place.
+            </p>
+            <a href="guide/index.html" class="all-btn">
+              <span>Open Crop Guide</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
         </div>
 
-        <!-- 1 Tab  -->
-
-        <!-- 2 Tab  -->
-        <div class="image">
-          <img
-            src="images/desease-dect.jpeg"
-            alt="Disease-Detection"
-            class="rounded-corner-image"
-          />
+        <!-- Feature 5 -->
+        <div class="feature-row reveal">
+          <div class="feature-image">
+            <img src="images/modern-farm.jpg" alt="Innovations for Modern Farms" />
+          </div>
+          <div class="feature-content">
+            <span class="feature-pill">05 · Sustainable Tech</span>
+            <h3>Innovations for Modern Farms</h3>
+            <p>
+              Smart crop technology, precision farming, and customizable
+              data-driven solutions designed for sustainable, high-yield, and
+              efficient modern agriculture.
+            </p>
+            <a href="explore/index.html" class="all-btn">
+              <span>Explore Models</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
         </div>
 
-        <div class="content">
-          <h1>Plant Disease Identification</h1>
-          <p>
-            Assist farmers in detecting plant diseases by enabling image
-            uploads, utilizing this analysis for prompt and precise
-            identification, enhancing farming efficiency and crop management.
-          </p>
-          <a href="#" class="all-btn">more info</a>
-        </div>
-
-        <!-- 2 Tab  -->
-
-        <!-- 3 Tab  -->
-
-        <div class="content">
-          <h1>Smart Farming, Simple Guidance</h1>
-          <p>
-            Smart Crop Guide offers a simple, step-by-step plan for growing
-            crops. It provides expert planting tips, tracks growth stages, and
-            sends watering reminders. The app also gives pest control advice,
-            harvest timing, weather updates, and fertilizer recommendations to
-            ensure healthy crops.
-          </p>
-
-          <a href="#" class="all-btn">more info</a>
-        </div>
-
-        <div class="image">
-          <img
-            src="images/guide.png"
-            alt="ranked-recommendations"
-            class="rounded-corner-image"
-          />
-        </div>
-
-        <!-- 3 Tab  -->
-
-        <!-- 4 Tab  -->
-
-        <div class="image">
-          <img
-            src="images/modern-farm.jpg"
-            alt="modern-farms"
-            class="rounded-corner-image"
-          />
-        </div>
-
-        <div class="content">
-          <h1>Innovations for Modern Farms</h1>
-          <p>
-            Smart Crop Tech, Precision Farming, and Customizable Solutions for
-            Sustainable and Efficient Agriculture!
-          </p>
-          <a href="#" class="all-btn">more info</a>
-        </div>
-
-        <!-- 4 Tab  -->
-
-        <!-- 5 Tab  -->
-
-        <div class="content">
-          <h1>User-Friendly Interface</h1>
-          <p>
-            Our application features a user-friendly interface designed for
-            farmers of all technological backgrounds. With simple inputs like
-            location and crop selection, users can effortlessly access detailed
-            information on crop suitability and recommended planting schedules.
-          </p>
-          <a href="#" class="all-btn">more info</a>
-        </div>
-
-        <div class="image">
-          <img
-            src="images/User-Friendly.jpeg"
-            alt="user-friendly"
-            class="rounded-corner-image"
-          />
-        </div>
-
-        <!-- 5 Tab  -->
-      </div>
-    </section>
-
-    <!-- features sectin ends -->
-
-    <!-- about section starts  -->
-
-    <section class="about" id="about">
-      <div class="heading">
-        <h1>Team Members</h1>
-        <p>Introduce the talented individuals shaping the AgriSens project.</p>
-      </div>
-
-      <div class="box-container">
-        <div class="box">
-          <img src="images/ravikant.png" alt="member-1" />
-
-          <h3>Ravikant Diwakar</h3>
-          <p>
-            B.Tech | CSE <br />
-            KIIT UNIVERSITY
-          </p>
-          <a href="https://instagram.com/0000032c" target="_blank">
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a href="http://linkedin.com/in/ravikantdiwakar" target="_blank">
-            <i class="fab fa-linkedin"></i>
-          </a>
-          <a href="https://github.com/ravikant-diwakar" target="_blank">
-            <i class="fab fa-github"></i>
-          </a>
-        </div>
-
-        <div class="box">
-          <img src="images/golu.jpg" alt="member-2" />
-
-          <h3>Gaurav Kumar</h3>
-          <p>
-            B.Tech | CSE <br />
-            KIIT UNIVERSITY
-          </p>
-          <a
-            href="https://instagram.com/gaurav_kumar__09?igshid=MzNlNGNkZWQ4Mg=="
-            target="_blank"
-          >
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/gaurav-kumar-90b9b2264"
-            target="_blank"
-          >
-            <i class="fab fa-linkedin"></i>
-          </a>
-          <a href="https://github.com/Gauravkumar1741" target="_blank">
-            <i class="fab fa-github"></i>
-          </a>
-        </div>
-
-        <div class="box">
-          <img src="images/amit.jpg" alt="member-3" />
-          <h3>Amit <br />Kumar</h3>
-          <p>
-            B.Tech | CSE <br />
-            KIIT UNIVERSITY
-          </p>
-          <a
-            href="https://www.instagram.com/sunny_ii_v04?igsh=eW52dmI5aDExbGd0"
-            target="_blank"
-          >
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/amitkashyap2504" target="_blank">
-            <i class="fab fa-linkedin"></i>
-          </a>
-          <a href="https://github.com/AMITKUMAR7970" target="_blank">
-            <i class="fab fa-github"></i>
-          </a>
-        </div>
-
-        <!-- </div> -->
-
-        <!-- <div class="box-container"> -->
-
-        <div class="box">
-          <img src="images/jaya.jpg" alt="member-4" />
-
-          <h3>Jaya Vashistha</h3>
-          <p>
-            B.Tech | CSE <br />
-            KIIT UNIVERSITY
-          </p>
-          <a
-            href="https://www.instagram.com/_jaya_vashisth9?igsh=Zmt3eGdmb2o1cGJl"
-            target="_blank"
-          >
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/jaya-vashistha9?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-            target="_blank"
-          >
-            <i class="fab fa-linkedin"></i>
-          </a>
-          <a href="#" target="_blank">
-            <i class="fab fa-github"></i>
-          </a>
-        </div>
-
-        <div class="box">
-          <img src="images/aditya.jpg" alt="member-5" />
-          <h3>Aditya Chaudhary</h3>
-          <p>
-            B.Tech | CSE <br />
-            KIIT UNIVERSITY
-          </p>
-          <a
-            href="https://www.instagram.com/adi._.harsh?igsh=MWF5OTJsbnA0MnJiZw=="
-            target="_blank"
-          >
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/aditya-choudhary-03644a23b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-            target="_blank"
-          >
-            <i class="fab fa-linkedin"></i>
-          </a>
-          <a href="#" target="_blank">
-            <i class="fab fa-github"></i>
-          </a>
-        </div>
-
-        <div class="box">
-          <img src="images/abhijit.jpg" alt="member-6" />
-          <h3>Abhijit Kumar</h3>
-          <p>
-            B.Tech | CSE <br />
-            KIIT UNIVERSITY
-          </p>
-          <a href="https://www.instagram.com/" target="_blank">
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/abhijit-kumar-b2422023a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-            target="_blank"
-          >
-            <i class="fab fa-linkedin"></i>
-          </a>
-          <a href="#" target="_blank">
-            <i class="fab fa-github"></i>
-          </a>
+        <!-- Feature 6 -->
+        <div class="feature-row reverse reveal">
+          <div class="feature-image">
+            <img
+              src="images/User-Friendly.jpeg"
+              alt="User-Friendly Interface"
+            />
+          </div>
+          <div class="feature-content">
+            <span class="feature-pill">06 · Built for Everyone</span>
+            <h3>User-Friendly Interface</h3>
+            <p>
+              Designed for farmers of all technological backgrounds. With simple
+              inputs like location, soil values, and crop selection, users can
+              effortlessly access actionable insights.
+            </p>
+            <a href="explore/index.html" class="all-btn">
+              <span>Get Started</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- about section ends -->
-
-    <!-- footer section starts  -->
-
-    <section class="footer" id="footer">
-      <div class="box-container">
-        <div class="box">
-          <h3>quick links</h3>
-          <a href="#home"><i class="fas fa-chevron-right"></i>home</a>
-          <a href="#features"><i class="fas fa-chevron-right"></i>features</a>
-          <a href="#about"><i class="fas fa-chevron-right"></i>about</a>
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <a href="#home" class="logo footer-logo">
+            <span class="logo-icon"><i class="fas fa-seedling"></i></span>
+            <span class="logo-text">Agri <span>Vision AI</span></span>
+          </a>
+          <p>
+            Empowering farmers with machine learning crop recommendations,
+            instant plant disease diagnostics, and real-time weather insights.
+          </p>
         </div>
 
         <div class="box">
-          <h3>extra links</h3>
-          <a href="#"><i class="fas fa-chevron-right"></i>ask questions</a>
-          <a href="#"><i class="fas fa-chevron-right"></i>terms of use</a>
-          <a href="#"><i class="fas fa-chevron-right"></i>privacy policy</a>
+          <h3>Quick Links</h3>
+          <a href="#home"><i class="fas fa-chevron-right"></i> Home</a>
+          <a href="#features"><i class="fas fa-chevron-right"></i> Features</a>
+          <a href="explore/index.html"><i class="fas fa-chevron-right"></i> Explore</a>
         </div>
 
         <div class="box">
-          <h3>Helpful Resources</h3>
-          <a href="#"><i class="fas fa-chevron-right"></i> FAQs</a>
-          <a href="#"><i class="fas fa-chevron-right"></i> User Guides</a>
-          <a href="#"><i class="fas fa-chevron-right"></i> Support Center</a>
+          <h3>Smart Tools</h3>
+          <a href="crop-recommendation/index.html">
+            <i class="fas fa-chevron-right"></i> Crop Recommendation
+          </a>
+          <a href="disease-detection/index.html">
+            <i class="fas fa-chevron-right"></i> Disease Detection
+          </a>
+          <a href="weather-forecast/index.html">
+            <i class="fas fa-chevron-right"></i> Weather Forecast
+          </a>
+          <a href="guide/index.html">
+            <i class="fas fa-chevron-right"></i> Farming Guide
+          </a>
         </div>
 
         <div class="box">
-          <h3>Stay Connected</h3>
-          <a href="#"><i class="fas fa-chevron-right"></i> Future Scope</a>
-          <a href="#"><i class="fas fa-chevron-right"></i> Community Forum</a>
-          <a href="#"><i class="fas fa-chevron-right"></i> Newsletter</a>
+          <h3>Resources</h3>
+          <a href="explore/index.html#crops-table">
+            <i class="fas fa-chevron-right"></i> Crop Benchmarks
+          </a>
+          <a href="developing-phase/index.html">
+            <i class="fas fa-chevron-right"></i> Fertilizer Advisor
+          </a>
         </div>
       </div>
 
       <div class="credit">
-        © Copyright – All Rights Reserved
-        <a href="" target="_blank"><span>Team AgriSens</span> </a>
+        <p>© Copyright – All Rights Reserved · <span>Agri Vision AI</span></p>
       </div>
-    </section>
+    </footer>
 
-    <!-- footer section ends -->
-      <script src="script.js"></script>
-    </chat>
-
-    <!--Chat-bot-->
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+      <i class="fas fa-arrow-up"></i>
+    </button>
 
     <script src="js/main.js"></script>
   </body>

@@ -74,5 +74,13 @@ async function checkWeather(city){
 
 
 searchBtn.addEventListener('click', ()=>{
-    checkWeather(inputBox.value);
+    if (inputBox.value.trim()) {
+        checkWeather(inputBox.value.trim());
+    }
+});
+
+inputBox.addEventListener('keydown', (e)=>{
+    if (e.key === 'Enter' && inputBox.value.trim()) {
+        checkWeather(inputBox.value.trim());
+    }
 });
